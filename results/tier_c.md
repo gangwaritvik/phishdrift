@@ -10,15 +10,15 @@ Rows are captured hosts (one per host, latest capture); in the domain unit that 
 | label not 0/1 | 0 | 0 | 0 |
 | hosting platform | 0 | 0 | 0 |
 | IP host | 0 | 0 | 0 |
-| filtered by the PC's resolver | 330 | 10 | 0 |
+| filtered by the PC's resolver | 382 | 10 | 0 |
 | captured more than 14 h after first seen | 0 | 4 | 0 |
 
 Eligible:
 
 | class | hosts | registrable domains | hosts per domain |
 |---|---|---|---|
-| benign | 293,612 | 293,612 | 1.00 |
-| phishing | 33,034 | 33,034 | 1.00 |
+| benign | 338,244 | 338,244 | 1.00 |
+| phishing | 39,812 | 39,812 | 1.00 |
 
 The address score is the shipped model's on `https://<domain>/`, not retrained on this split; pool overlap with its training data is unknown, which favours the address model.
 
@@ -32,50 +32,50 @@ Median over 10 registrable-domain-grouped splits [min, max]. `op` = operating po
 
 | model | features | test hosts / domains | pos / neg | ROC-AUC | PR-AUC | recall @1% FPR | recall @0.1% FPR | cal 1%: recall / FPR | cal 0.1%: recall / FPR |
 |---|---|---|---|---|---|---|---|---|---|
-| lightgbm | c_all | 65,330 / 65,330 | 6,607 / 58,723 | 0.9664 [0.9650, 0.9682] | 0.9037 [0.9010, 0.9080] | 80.7 [80.1, 81.5] | 72.2 [71.3, 72.9] | 80.6 / 1.0 | 72.3 / 0.1 |
-| lightgbm | c_no_age | 65,330 / 65,330 | 6,607 / 58,723 | 0.9448 [0.9424, 0.9455] | 0.8292 [0.8246, 0.8329] | 67.2 [66.8, 68.4] | 39.1 [37.0, 41.7] | 67.4 / 1.0 | 38.9 / 0.1 |
-| baseline | domain_age_days | 65,330 / 65,330 | 6,607 / 58,723 | 0.7300 [0.7276, 0.7337] | 0.1599 [0.1584, 0.1614] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 / 0.0 | 0.0 / 0.0 |
-| a_host | hybrid2_bare_host | 65,330 / 65,330 | 6,607 / 58,723 | 0.7828 [0.7778, 0.7851] | 0.4199 [0.4174, 0.4304] | 18.5 [17.5, 19.7] | 6.3 [5.9, 7.5] | 18.2 / 1.0 | 6.7 / 0.1 |
-| lightgbm | c+a_host | 65,330 / 65,330 | 6,607 / 58,723 | 0.9688 [0.9678, 0.9713] | 0.9100 [0.9078, 0.9156] | 81.8 [81.0, 82.3] | 73.5 [72.8, 74.6] | 81.7 / 1.0 | 73.6 / 0.1 |
-| lightgbm | c_all_shuffled | 65,330 / 65,330 | 6,607 / 58,723 | 0.5063 [0.3613, 0.6474] | 0.1047 [0.0760, 0.1687] | 1.0 [0.5, 2.2] | 0.1 [0.0, 0.7] | n/a / n/a | n/a / n/a |
+| lightgbm | c_all | 75,612 / 75,612 | 7,963 / 67,649 | 0.9663 [0.9631, 0.9675] | 0.9057 [0.9002, 0.9077] | 80.8 [79.7, 81.5] | 72.5 [71.8, 73.2] | 80.9 / 1.0 | 72.3 / 0.1 |
+| lightgbm | c_no_age | 75,612 / 75,612 | 7,963 / 67,649 | 0.9441 [0.9404, 0.9449] | 0.8309 [0.8265, 0.8326] | 67.0 [66.4, 67.7] | 38.3 [35.4, 40.1] | 67.2 / 1.0 | 39.1 / 0.1 |
+| baseline | domain_age_days | 75,612 / 75,612 | 7,963 / 67,649 | 0.7289 [0.7258, 0.7322] | 0.1655 [0.1643, 0.1671] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 / 0.0 | 0.0 / 0.0 |
+| a_host | hybrid2_bare_host | 75,612 / 75,612 | 7,963 / 67,649 | 0.7853 [0.7807, 0.7890] | 0.4378 [0.4317, 0.4423] | 19.1 [18.2, 20.1] | 7.1 [6.7, 7.4] | 19.3 / 1.0 | 7.0 / 0.1 |
+| lightgbm | c+a_host | 75,612 / 75,612 | 7,963 / 67,649 | 0.9692 [0.9662, 0.9703] | 0.9126 [0.9070, 0.9143] | 81.7 [80.8, 82.2] | 73.6 [72.8, 74.1] | 81.7 / 1.0 | 73.6 / 0.1 |
+| lightgbm | c_all_shuffled | 75,612 / 75,612 | 7,963 / 67,649 | 0.5116 [0.3592, 0.6642] | 0.1087 [0.0787, 0.1618] | 0.9 [0.3, 2.7] | 0.1 [0.0, 0.6] | n/a / n/a | n/a / n/a |
 
-Cal side: median 58,723 benign hosts per split, so the thresholds allow 587 false positive(s) at 1.0% FPR, 58 false positive(s) at 0.1% FPR there.
+Cal side: median 67,649 benign hosts per split, so the thresholds allow 676 false positive(s) at 1.0% FPR, 67 false positive(s) at 0.1% FPR there.
 
-Shuffled-label control (labels permuted within train): mean test ROC-AUC 0.4944 [0.3613, 0.6474] over 10 splits x 5 shuffles (standard error of the split means 0.012); not flagged (flag rule: |mean - 0.5| > 0.05).
+Shuffled-label control (labels permuted within train): mean test ROC-AUC 0.5068 [0.3592, 0.6642] over 10 splits x 5 shuffles (standard error of the split means 0.012); not flagged (flag rule: |mean - 0.5| > 0.05).
 
 ## Feature importance (main model, gain share averaged over splits)
 
 | feature | group | gain share |
 |---|---|---|
-| `domain_age_days` | registration | 55.2% |
-| `days_since_rdap_change` | registration | 10.5% |
-| `registration_length_days` | registration | 8.5% |
-| `cert_age_days` | tls | 5.2% |
-| `rdap_found` | registration | 2.9% |
+| `domain_age_days` | registration | 55.6% |
+| `days_since_rdap_change` | registration | 10.8% |
+| `registration_length_days` | registration | 8.3% |
+| `cert_age_days` | tls | 5.0% |
+| `rdap_found` | registration | 3.2% |
 | `min_ttl_s` | dns | 2.8% |
-| `days_to_expiry` | registration | 2.5% |
-| `n_ns` | dns | 2.0% |
-| `mx_count` | dns | 1.4% |
-| `n_a` | dns | 1.3% |
+| `days_to_expiry` | registration | 2.4% |
+| `n_ns` | dns | 1.9% |
+| `mx_count` | dns | 1.3% |
+| `n_a` | dns | 1.2% |
 | `cert_validity_days` | tls | 1.2% |
-| `cert_days_left` | tls | 1.0% |
+| `cert_days_left` | tls | 0.9% |
+| `has_dmarc` | dns | 0.7% |
 | `ns_in_own_domain` | dns | 0.7% |
-| `has_dmarc` | dns | 0.6% |
 | `tls_verified` | tls | 0.5% |
 
-`has_cname` (host-form sensitive): gain share 0.1%, rank 27 of 29.
+`has_cname` (host-form sensitive): gain share 0.1%, rank 26 of 29.
 
 ## Time check
 
-Time check: train/cal on 16 older capture day(s) (238,000 hosts), test on the newest 11 day(s) (2026-11-12, 2026-11-13, 2026-11-14, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-21, 2026-11-22): 88,646 hosts after dropping 0 whose registrable domain is in the older days.
+Time check: train/cal on 21 older capture day(s) (277,492 hosts), test on the newest 13 day(s) (2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-21, 2026-11-22, 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29): 100,564 hosts after dropping 0 whose registrable domain is in the older days.
 
 | model | features | hosts / domains | pos / neg | ROC-AUC | recall @1% FPR | cal 1%: recall / FPR |
 |---|---|---|---|---|---|---|
-| lightgbm | c_all | 88,646 / 88,646 | 13,868 / 74,778 | 0.9533 | 68.1 | 70.3 / 1.4 |
-| lightgbm | c_no_age | 88,646 / 88,646 | 13,868 / 74,778 | 0.9140 | 53.1 | 54.0 / 1.1 |
-| baseline | domain_age_days | 88,646 / 88,646 | 13,868 / 74,778 | 0.7248 | 0.0 | 0.0 / 0.0 |
-| a_host | hybrid2_bare_host | 88,646 / 88,646 | 13,868 / 74,778 | 0.7709 | 15.4 | 15.8 / 1.0 |
-| lightgbm | c+a_host | 88,646 / 88,646 | 13,868 / 74,778 | 0.9566 | 68.5 | 71.3 / 1.3 |
+| lightgbm | c_all | 100,564 / 100,564 | 15,157 / 85,407 | 0.9568 | 71.6 | 72.8 / 1.3 |
+| lightgbm | c_no_age | 100,564 / 100,564 | 15,157 / 85,407 | 0.9198 | 55.6 | 57.2 / 1.1 |
+| baseline | domain_age_days | 100,564 / 100,564 | 15,157 / 85,407 | 0.7223 | 0.0 | 0.0 / 0.0 |
+| a_host | hybrid2_bare_host | 100,564 / 100,564 | 15,157 / 85,407 | 0.7860 | 17.8 | 18.1 / 1.0 |
+| lightgbm | c+a_host | 100,564 / 100,564 | 15,157 / 85,407 | 0.9597 | 70.9 | 73.2 / 1.3 |
 
 ## Caveats
 
@@ -90,13 +90,13 @@ Time check: train/cal on 16 older capture day(s) (238,000 hosts), test on the ne
 
 ## Sensitivity: captured within 2 h of first seen
 
-32,446 phishing and 293,612 benign rows (326,058 domains). Median over the same number of grouped splits [min, max].
+39,151 phishing and 338,244 benign rows (377,395 domains). Median over the same number of grouped splits [min, max].
 
 | model | features | ROC-AUC | recall @1% FPR |
 |---|---|---|---|
-| lightgbm | c_all | 0.9691 [0.9668, 0.9703] | 81.6 [80.6, 82.0] |
-| lightgbm | c_no_age | 0.9478 [0.9440, 0.9494] | 68.1 [65.6, 68.9] |
-| baseline | domain_age_days | 0.7323 [0.7296, 0.7348] | 0.0 [0.0, 0.0] |
-| a_host | hybrid2_bare_host | 0.7829 [0.7739, 0.7861] | 18.6 [17.0, 19.7] |
-| lightgbm | c+a_host | 0.9716 [0.9689, 0.9731] | 82.6 [81.7, 82.9] |
-| lightgbm | c_all_shuffled | 0.4869 [0.3266, 0.6330] | 0.9 [0.4, 1.7] |
+| lightgbm | c_all | 0.9689 [0.9670, 0.9702] | 81.3 [80.8, 82.2] |
+| lightgbm | c_no_age | 0.9469 [0.9453, 0.9490] | 67.5 [67.1, 68.7] |
+| baseline | domain_age_days | 0.7308 [0.7282, 0.7332] | 0.0 [0.0, 0.0] |
+| a_host | hybrid2_bare_host | 0.7842 [0.7807, 0.7883] | 18.9 [18.3, 19.8] |
+| lightgbm | c+a_host | 0.9714 [0.9697, 0.9730] | 82.0 [81.7, 83.1] |
+| lightgbm | c_all_shuffled | 0.5037 [0.3306, 0.6746] | 0.8 [0.2, 2.7] |
